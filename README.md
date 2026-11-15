@@ -19,7 +19,7 @@ npm run dev          # http://localhost:5173
 | `npm test` | 783 unit tests (vitest) |
 | `npx tsc --noEmit` | strict type check |
 | `npm run lint` | eslint |
-| `npm run build && npm run preview` | production build on http://localhost:4173 |
+| `npm run build && npm run preview` | production build on http://localhost:5173 |
 
 The tests check every start point against answers worked out independently before coding (`src/simulation/reference.test.ts`).
 
