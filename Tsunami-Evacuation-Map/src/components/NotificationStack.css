@@ -1,0 +1,136 @@
+/*
+ * Alert stack. On desktop it sits in the panel directly above the route card (see
+ * desktop-layout.css); on narrow screens, where the panel is below the map, it floats over the top
+ * of the map so it is still the first thing seen. An alert is the loudest element on the page by
+ * design: the only one with a shadow, a severity-tinted fill and a heavy coloured edge, and it
+ * slides in once when it arrives.
+ */
+.notification-stack {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  width: min(380px, calc(100% - 24px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-1) 12px;
+  color: var(--ink);
+  border: 2px solid;
+  border-left-width: 8px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 25%, transparent);
+  animation: alert-arrive 320ms ease-out both;
+}
+
+@keyframes alert-arrive {
+  from {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification {
+    animation: none;
+  }
+}
+
+.notification-icon,
+.recent-icon {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--paper);
+  font-weight: 800;
+}
+
+.recent-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.notification-body {
+  flex: 1;
+}
+
+.notification-title {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.notification-dismiss {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Ink on each tint is 12.7:1 or better (see index.css). */
+.notification.severity-critical {
+  border-color: var(--hazard);
+  background: var(--hazard-wash);
+}
+
+.severity-critical .notification-icon,
+.severity-critical .recent-icon {
+  background: var(--hazard);
+}
+
+.notification.severity-warning {
+  border-color: var(--caution);
+  background: var(--caution-wash);
+}
+
+.severity-warning .notification-icon,
+.severity-warning .recent-icon {
+  background: var(--caution);
+}
+
+.notification.severity-info {
+  border-color: var(--signal-blue);
+  background: var(--blue-wash);
+}
+
+.severity-info .notification-icon,
+.severity-info .recent-icon {
+  background: var(--signal-blue);
+}
+
+.recent-alerts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.recent-alerts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recent-time {
+  color: var(--muted);
+}

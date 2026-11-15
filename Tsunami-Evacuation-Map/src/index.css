@@ -1,0 +1,107 @@
+/*
+ * Design tokens. Every colour in the app comes from here (evacuation-sign palette).
+ * Every text pair is WCAG AA (4.5:1) or better, measured: on --paper, ink 14.8, signal-blue 8.0,
+ * muted 5.9, caution 5.4, safe 5.4, hazard 5.2 (also paper on hazard, the warning banner),
+ * alt-route 5.4 (it is a line colour, where 3:1 is required);
+ * ink on every *-wash tint is 12.7+, muted on --wash 5.3, signal-blue on --wash 7.2 and on
+ * --blue-wash 6.8 (the selected travel mode).
+ *
+ * Spacing uses one 8 px scale (--space-1..4) and there are two radii: --radius for surfaces (the
+ * map card, the route card, bars, alerts) and --radius-control for inputs and buttons. Only the two
+ * cards have a border; everything inside them is grouped by spacing or by the one --wash tint.
+ */
+/*
+ * Overpass draws the middle dot (U+00B7) hard against the next letter, so "A · B" reads as
+ * "A ·B". This face covers ONLY that character and takes it from a system font with even spacing;
+ * every other character falls through to Overpass. It is first in each font stack, so the fix
+ * applies everywhere (HTML and the map's SVG text) without touching any separator in the markup.
+ * local() only: nothing is downloaded, so it also works offline.
+ */
+@font-face {
+  font-family: "Even Middot";
+  src: local("Segoe UI"), local("Arial"), local("Roboto"), local("Helvetica Neue"), local("Helvetica");
+  unicode-range: U+00B7;
+}
+
+:root {
+  --signal-blue: #0b4f9c;
+  --paper: #ffffff;
+  --ink: #1f2933;
+  --hazard: #c8381f;
+  --safe: #1e7a46;
+  --caution: #9a5b00;
+  --muted: #5b6672;
+  /* Violet: the one hue not already taken by route (blue), safe (green), hazard (red) or low ground (orange). */
+  --alt-route: #9333ea;
+
+  /* Tints derived from the tokens above, for backgrounds only (never for text). */
+  --wash: color-mix(in srgb, var(--muted) 8%, var(--paper));
+  --line: color-mix(in srgb, var(--muted) 35%, var(--paper));
+  --hazard-wash: color-mix(in srgb, var(--hazard) 10%, var(--paper));
+  --safe-wash: color-mix(in srgb, var(--safe) 10%, var(--paper));
+  --caution-wash: color-mix(in srgb, var(--caution) 10%, var(--paper));
+  --blue-wash: color-mix(in srgb, var(--signal-blue) 10%, var(--paper));
+  --focus: 3px solid var(--signal-blue);
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --radius: 8px;
+  --radius-control: 6px;
+
+  font-family: "Even Middot", "Overpass", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#root {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 1024px;
+  margin: 0 auto;
+  padding: 16px 20px 20px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,158 @@
+/*
+ * Voice/typed command bar: a quiet tinted strip (no border, so it does not compete with the route
+ * card below it). One line with the label and the input, whose right edge shows the "/" shortcut
+ * as a key; the example chips sit underneath. Colours come only from the tokens in index.css.
+ */
+.command-box {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-1) 12px;
+  border-radius: var(--radius);
+  background: var(--wash);
+}
+
+.command-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.command-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  color: var(--signal-blue);
+}
+
+.command-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+#command-input {
+  width: 100%;
+  min-height: 40px;
+  /* Right padding keeps typed text clear of the "/" key. */
+  padding: 4px 44px 4px 12px;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-control);
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* The "/" shortcut drawn as a key inside the input; decorative (the hint is in the input's title and label). */
+.command-key {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  min-width: 24px;
+  padding: 0 var(--space-1);
+  transform: translateY(-50%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--wash);
+  font-family: inherit;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+#command-input:focus-visible,
+.command-chip:focus-visible,
+.command-more:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+
+.command-feedback p {
+  margin: 0;
+}
+
+.command-feedback {
+  display: grid;
+  gap: 4px;
+}
+
+/* No read-back yet: the empty live region must not leave a gap in the bar. */
+.command-feedback:empty {
+  display: none;
+}
+
+.command-heard {
+  color: var(--muted);
+}
+
+/* Each message carries a symbol as well as a colour, so it reads without colour vision. */
+.command-ok,
+.command-miss {
+  padding: 4px var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.command-ok {
+  color: var(--safe);
+}
+
+.command-miss {
+  color: var(--caution);
+}
+
+.command-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.command-chip {
+  flex: none;
+  padding: 2px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--signal-blue);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.command-chip:hover {
+  border-color: var(--signal-blue);
+}
+
+/* "More" / "Fewer": a text button, so it reads as a control for the chips and not as one of them. */
+.command-more {
+  padding: 2px 4px;
+  border: none;
+  background: none;
+  color: var(--signal-blue);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Voice link chip: the filled or hollow dot carries the state as well as the colour and the words. */
+.command-link {
+  flex: none;
+  padding: 2px var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.command-link-agent {
+  border-color: var(--signal-blue);
+  color: var(--signal-blue);
+}

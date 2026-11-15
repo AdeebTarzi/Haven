@@ -1,0 +1,25 @@
+/* Offline banner: caution palette (ink on caution wash is well above 4.5:1), icon + bold label. */
+#offline-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-size: 18px;
+  border-radius: 8px;
+  border-left: 8px solid var(--caution);
+  background: var(--caution-wash);
+  color: var(--ink);
+}
+
+.offline-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--caution);
+  color: var(--paper);
+  font-weight: 800;
+}

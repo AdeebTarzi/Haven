@@ -1,0 +1,22 @@
+/* Crash fallback: caution styling (not hazard red), so it reads as "reload", not as a tsunami alert. */
+.crash-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  background: var(--caution-wash);
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--caution);
+  border-radius: 8px;
+}
+
+/* Takes the map's share of the row, so the panel does not jump sideways. */
+.crash-map {
+  flex: 3;
+}
+
+.crash-message {
+  font-size: 20px;
+  font-weight: 600;
+}

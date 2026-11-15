@@ -1,0 +1,240 @@
+/*
+ * Route card. One focal point: the destination headline is the largest text on the page, the two
+ * figures (distance, time) come next, and everything else is body size. Inside the card there are
+ * no borders or nested boxes: groups are separated by the 8 px spacing scale alone. The only
+ * tinted blocks are warnings, which are meant to interrupt.
+ */
+#data,
+.route-answer,
+.route-how {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+#data {
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.route-empty {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Start below 20 m but not flooded: caution colour (never the hazard red), with a triangle like the map marker. */
+.route-low-ground {
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+  color: var(--caution);
+}
+
+.route-headline {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+/* "less crowded": why the destination is not the nearest point, in the headline's own line. */
+.route-headline-tag {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--caution);
+}
+
+.route-safe {
+  color: var(--safe);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* No safe route: a headline the size of "Go to X". The hazard red is on it and its icon only. */
+.route-none {
+  color: var(--hazard);
+}
+
+/* What to do instead: one action per line at body size, in ink, so it reads as an instruction and not as an alarm. */
+.route-none-action {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.route-none + .route-none-action {
+  margin-top: var(--space-1);
+}
+
+.route-sub {
+  margin-top: var(--space-1);
+}
+
+/* Distance and travel time: two separate figures side by side, readable from the back of a room. */
+.route-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin-top: var(--space-1);
+}
+
+.route-figure {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--signal-blue);
+}
+
+.route-figure-mode {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.route-speed,
+.route-congested,
+.backup-note,
+.route-reason {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.route-elevation {
+  margin-top: var(--space-1);
+  font-weight: 600;
+  color: var(--safe);
+}
+
+/* Nearest vs recommended, shown only when congestion made them differ: label, capacity bar, "% full". */
+.route-compare {
+  margin-top: var(--space-2);
+}
+
+.compare-list {
+  list-style: none;
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto minmax(48px, 1fr) auto;
+  gap: var(--space-1) 12px;
+  align-items: center;
+}
+
+.compare-row {
+  display: contents;
+}
+
+.compare-row .shelter-bar,
+.compare-row .shelter-fill {
+  display: block;
+}
+
+.compare-row .shelter-bar {
+  height: 8px;
+}
+
+/* Warnings */
+.warnings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.warnings li {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1) 12px;
+  background: var(--hazard-wash);
+  border-left: 4px solid var(--hazard);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+
+.warning-icon {
+  color: var(--hazard);
+  font-weight: 800;
+}
+
+/* Sections */
+.card-section h3 {
+  margin-bottom: var(--space-1);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.directions-list {
+  margin: 0;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.directions-list li::marker {
+  font-weight: 800;
+  color: var(--signal-blue);
+}
+
+/* Backup route: one line, led by a swatch of the violet dashes it has on the map. */
+.backup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.alt-swatch {
+  margin-right: var(--space-1);
+  vertical-align: middle;
+}
+
+.alt-swatch line {
+  stroke: var(--alt-route);
+  stroke-width: 4;
+  stroke-dasharray: 7 4;
+}
+
+/* The backup crosses the hazard zone: must not be missed. */
+.route-note {
+  padding: var(--space-1) 12px;
+  background: var(--caution-wash);
+  border-left: 4px solid var(--caution);
+  border-radius: var(--radius-control);
+}
+
+/* Details */
+.details {
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.details dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.detail-icon-hazard {
+  color: var(--hazard);
+  font-weight: 800;
+}
+
+.detail-note {
+  color: var(--muted);
+}
+
+.why-route .yes {
+  color: var(--safe);
+}
+
+.why-route .no {
+  color: var(--hazard);
+  font-weight: 600;
+}

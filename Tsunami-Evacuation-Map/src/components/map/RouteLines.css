@@ -1,0 +1,77 @@
+/* Route lines on the map (and their legend swatches): recommended, alternative and nearest. */
+
+/* Nearest safe point when congestion moved the recommendation elsewhere: quiet grey dashes. */
+.route-nearest-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 6;
+  stroke-dasharray: 14 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/*
+ * Alternative (backup) route: violet dashes on a white casing, the same construction as the main
+ * route but clearly thinner (6 against 12), so the two never read as equals on a projector.
+ */
+.route-alt-casing,
+.route-alt {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-alt-casing {
+  stroke: var(--paper);
+  stroke-width: 12;
+}
+
+.route-alt {
+  stroke: var(--alt-route);
+  stroke-width: 6;
+  stroke-dasharray: 16 10;
+}
+
+/* Active route: a solid blue line with round caps on a white halo 5 units wide on each side. */
+.route-casing,
+.route-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw-route 600ms ease-out both;
+}
+
+.route-casing {
+  stroke: var(--paper);
+  stroke-width: 22;
+}
+
+.route-line {
+  stroke: var(--signal-blue);
+  stroke-width: 12;
+}
+
+.chevron {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-casing,
+  .route-line {
+    animation: none;
+  }
+}

@@ -1,0 +1,40 @@
+/*
+ * Legend: a slim column at the top-left of the map card, drawn straight on the card (no box of its
+ * own). One line per entry.
+ */
+.legend {
+  flex-shrink: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-1) 0 var(--space-1) var(--space-1);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.legend svg {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* Swatches are static: no draw-on animation and solid lines. */
+.legend .route-casing,
+.legend .route-line {
+  animation: none;
+  stroke-dasharray: none;
+}

@@ -1,0 +1,147 @@
+/* Panel controls: the travel-mode toggle, collapsible sections, the road closer and the shelter capacity sliders. */
+
+/* Walking / driving segmented toggle: the selected side is tinted and carries a check mark. */
+.mode-toggle {
+  display: flex;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.mode-toggle button {
+  min-height: 44px;
+  min-width: 112px;
+  padding: 4px var(--space-2);
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-toggle button[aria-pressed="true"] {
+  background: var(--blue-wash);
+  color: var(--signal-blue);
+  font-weight: 800;
+}
+
+.mode-toggle button:focus-visible {
+  outline-offset: -4px;
+}
+
+/*
+ * Collapsible section (recent alerts, shelter capacity, assumptions): closed by default, with a
+ * summary line that says what is inside. Native <details>, so it works with the keyboard and
+ * screen readers without any script.
+ */
+.panel-fold summary {
+  cursor: pointer;
+}
+
+.panel-fold summary::marker {
+  color: var(--signal-blue);
+}
+
+.panel-fold[open] summary {
+  margin-bottom: var(--space-1);
+}
+
+/* Close a road (keyboard alternative to clicking a road on the map) */
+.road-closer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.road-closer-row select,
+.road-closer-button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.road-closer-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.road-closer-button {
+  border-color: var(--signal-blue);
+  color: var(--signal-blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.road-closer-button:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Shelter capacity */
+.shelter-hint {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.shelter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shelter-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.shelter-row input[type="range"] {
+  grid-column: 1 / -1;
+  accent-color: var(--signal-blue);
+  min-height: 24px;
+}
+
+.shelter-name {
+  font-weight: 600;
+}
+
+.shelter-bar {
+  height: 12px;
+  background: var(--wash);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.shelter-fill {
+  height: 100%;
+}
+
+.level-low {
+  background: var(--safe);
+}
+
+.level-medium {
+  background: var(--caution);
+}
+
+.level-high {
+  background: var(--hazard);
+}
+
+.assumptions {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

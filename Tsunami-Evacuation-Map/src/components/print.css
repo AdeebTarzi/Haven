@@ -1,0 +1,69 @@
+/* Screen: a small text button, quiet because printing is a secondary action. */
+.print-directions {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--signal-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.print-directions:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+
+/*
+ * Print: only what someone needs on paper, the destination, distance, time and numbered steps.
+ * The map, controls and details are dropped; colours become black on white to save ink and stay
+ * legible on a monochrome printer.
+ */
+@media print {
+  #top-header,
+  #status-banner,
+  #offline-notice,
+  #map,
+  .start-picker,
+  .mode-toggle,
+  #alternative-route,
+  .print-directions,
+  .no-print,
+  .live-bar,
+  .notification-stack,
+  .command-box {
+    display: none !important;
+  }
+
+  #root,
+  #dashboard,
+  #panel,
+  #data {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  body,
+  #data * {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .route-headline {
+    font-size: 22pt;
+  }
+
+  .directions-list li {
+    font-size: 13pt;
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+}

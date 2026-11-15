@@ -1,0 +1,86 @@
+/*
+ * Short desktop screens (1366x768, and 1920x1080 at 125% scaling which is 1536x864). The header,
+ * banner and live bar shrink so the map and the route card get the height. Nothing is hidden.
+ */
+@media screen and (min-width: 1024px) and (max-height: 900px) {
+  #root {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  #top-header {
+    padding: 4px 16px;
+  }
+
+  #top-header #header {
+    font-size: 24px;
+  }
+
+  #top-header .subtitle {
+    font-size: 16px;
+  }
+
+  #status-banner,
+  #offline-notice {
+    margin-top: 8px;
+    padding: 4px 12px;
+    font-size: 16px;
+  }
+
+  .status-icon,
+  .offline-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* One line: the source text is the part that may be cut short, never the status or buttons. */
+  .live-bar {
+    flex-wrap: nowrap;
+    margin-top: 4px;
+  }
+
+  .live-source {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .live-status,
+  .live-actions {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .live-bar .btn-primary,
+  .live-bar .btn-secondary {
+    min-height: 32px;
+    padding: 2px 12px;
+  }
+
+  #dashboard {
+    margin-top: 8px;
+  }
+
+  #data {
+    padding: var(--space-2);
+  }
+
+  .route-answer,
+  .route-how {
+    row-gap: var(--space-1);
+  }
+
+  .route-headline {
+    font-size: 40px;
+  }
+
+  .route-figure {
+    font-size: 24px;
+  }
+
+  .route-elevation {
+    margin-top: 4px;
+  }
+}

@@ -1,0 +1,87 @@
+/*
+ * Desktop layout (1024 px and wider, screen only so printing is unaffected).
+ *
+ * The page is exactly one viewport tall: header, banner and live bar take what they need and the
+ * dashboard gets the rest. The map card is as tall as the dashboard and only as wide as the map's
+ * own aspect ratio allows; the panel takes all remaining width, is never taller than the map, and
+ * scrolls inside itself. No pixel offsets: the heights come from the flex layout, so the offline
+ * banner appearing or the header shrinking on short screens needs no extra rule.
+ */
+@media screen and (min-width: 1024px) {
+  #root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  /* Below 540 px the map would be too small to click, so the page scrolls instead. */
+  #dashboard {
+    flex: 1;
+    min-height: 540px;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  #map {
+    flex: none;
+  }
+
+  /* The padding leaves room for focus rings, which the scroll container would otherwise clip;
+     position: relative keeps visually hidden labels inside the scroll area, so they cannot stretch the page. */
+  #panel {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    gap: var(--space-1);
+    padding: 3px;
+    overflow-y: auto;
+    container: panel / inline-size;
+  }
+
+  .start-picker {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .start-picker .hint {
+    flex: none;
+  }
+
+  .start-picker select {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    min-height: 40px;
+    padding-block: 4px;
+  }
+
+  /* Alerts sit in the panel, directly above the route card: beside the answer, never over the map. */
+  .notification-stack {
+    position: static;
+    width: auto;
+  }
+
+  /* Title and message share a line when the panel is wide, so an alert costs the card little height. */
+  .notification-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+  }
+
+  .mode-toggle button {
+    min-height: 36px;
+  }
+
+  /* A wide panel shows the answer and the way there side by side: a wider card is a shorter card. */
+  @container panel (min-width: 660px) {
+    #data {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 var(--space-4);
+      align-items: start;
+    }
+  }
+}

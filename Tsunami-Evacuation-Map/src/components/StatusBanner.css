@@ -1,0 +1,53 @@
+#status-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-size: 18px;
+  border-radius: 8px;
+  border-left: 8px solid;
+}
+
+.status-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+/* Warning: the one loud element. White on hazard red is 5.2:1. */
+#status-banner.status-warning {
+  background: var(--hazard);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.status-warning .status-icon {
+  background: var(--paper);
+  color: var(--hazard);
+}
+
+#status-banner.status-watch {
+  background: var(--caution-wash);
+  border-color: var(--caution);
+  color: var(--ink);
+}
+
+.status-watch .status-icon {
+  background: var(--caution);
+  color: var(--paper);
+}
+
+#status-banner.status-normal {
+  background: var(--safe-wash);
+  border-color: var(--safe);
+  color: var(--ink);
+}
+
+.status-normal .status-icon {
+  background: var(--safe);
+  color: var(--paper);
+}
