@@ -132,3 +132,7 @@ Tsunami-Evacuation-Map/src/
   offline/      service worker registration and last-session persistence
 presentation/   final deck (HAVEN-presentation.pptx) and screenshots
 ```
+## Team
+
+- Adeeb Tarzi ([@AdeebTarzi](https://github.com/AdeebTarzi))
+- Victor Duong ([@bodoiduong](https://github.com/bodoiduong))
