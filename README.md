@@ -133,6 +133,6 @@ Tsunami-Evacuation-Map/src/
 presentation/   final deck (HAVEN-presentation.pptx) and screenshots
 ```
 ## Team
-
+Built together in 7 hours for our first programming competition.
 - Adeeb Tarzi ([@AdeebTarzi](https://github.com/AdeebTarzi))
 - Victor Duong ([@bodoiduong](https://github.com/bodoiduong))
